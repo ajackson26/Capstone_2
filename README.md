@@ -105,7 +105,12 @@ ax.xaxis.set_major_formatter(FuncFormatter(lambda value, pos: f'${value/1_000_00
 ax.legend(title='Territory')
 plt.tight_layout()
 plt.show()
+
 Question 6
+Recommendations : 
+- Textbook sales need to go up, promote textbook by bundles or discount
+- create marketing strategies and campaigns for Textbooks sales
+- Although Maryland is bigger in size and number of stores, focus on Colorado sales compared to Maryland.
 
 
   
