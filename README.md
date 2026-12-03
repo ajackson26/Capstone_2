@@ -37,15 +37,32 @@ sales['Year'] = sales['Transaction Date'].dt.year
 sales['Quarter'] = sales['Transaction Date'].dt.quarter
 
 Question 1
+territory_stores[['State', 'Territory Manager', 'Region', 'Region Director']].drop_duplicates()
+
 for state in territories:
     stores = territory_stores[territory_stores['State'] == state]
     print(f"\n{state}: {len(stores)} stores, manager {stores['Territory Manager'].iloc[0]}")
     print(stores[['Store ID', 'Store Location']].to_string(index=False))
-
 Question 2
 monthly_revenue = sales.pivot_table(index='Month', columns='State', values='Sale Amount', aggfunc='sum')
 monthly_revenue
 
+graph:
+dolalrs_k = FuncFormatter(lambda value, pos: f'${value/1000:,.0f}K')
+
+fig, ax = plt.subplots(figsize=(13, 5))
+for state in territories:
+    ax.plot(monthly_revenue.index.to_timestamp(), monthly_revenue[state],
+            marker='o', markersize=3, label=state)
+ax.set_title('Monthly In-Store Revenue by Territory, 2022-2025')
+ax.set_xlabel('Month')
+ax.set_ylabel('Revenue')
+ax.yaxis.set_major_formatter(dollars_k)
+ax.set_ylim(bottom=0)
+ax.grid(axis='y', alpha=0.3)
+ax.legend()
+plt.tight_layout()
+plt.show()
 Question 3
 store_rank = (sales.groupby(['State', 'Store ID', 'Store Location'])['Sale Amount']
               .agg(Revenue='sum', Transactions='count', Average_Sale='mean')
@@ -61,7 +78,7 @@ for state in territories:
 
 Question 4
 
-state in territories:
+state_in_territories:
     print(f'\nTop 10 customers: {state}')
     print(top_customers[top_customers['State'] == state].drop(columns='State').to_string(index=False))
 
@@ -75,7 +92,19 @@ for state in territories:
                                                    aggfunc='count')
     monthly_cat_revenue[state] = data.pivot_table(index='Month', columns='Category', values='Sale Amount',
                                                        aggfunc='sum')
+graph:
+category_revenue = sales.pivot_table(index='Category', columns='State', values='Sale Amount', aggfunc='sum')
+category_revenue = category_revenue.sort_values('Maryland')
 
+ax = category_revenue[territories].plot(kind='barh', figsize=(12, 6),
+                                        )
+ax.set_title('Revenue by Product Category, 2022-2025')
+ax.set_xlabel('Revenue')
+ax.set_ylabel('')
+ax.xaxis.set_major_formatter(FuncFormatter(lambda value, pos: f'${value/1_000_000:,.1f}M'))
+ax.legend(title='Territory')
+plt.tight_layout()
+plt.show()
 Question 6
 
 
