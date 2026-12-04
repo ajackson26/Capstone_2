@@ -47,8 +47,16 @@ Question 2
 monthly_revenue = sales.pivot_table(index='Month', columns='State', values='Sale Amount', aggfunc='sum')
 monthly_revenue
 
+yearly_revenue = sales.pivot_table(index='Year', columns='State', values='Sale Amount', aggfunc='sum')
+print(yearly_revenue)
+print('\nYear-over-year change (%)')
+print(yearly_revenue.pct_change().mul(100).round(1))
+print('\nTotal, all four years')
+print(monthly_revenue.sum())
 graph:
 dolalrs_k = FuncFormatter(lambda value, pos: f'${value/1000:,.0f}K')
+
+
 
 fig, ax = plt.subplots(figsize=(13, 5))
 for state in territories:
