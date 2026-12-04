@@ -43,6 +43,7 @@ for state in territories:
     stores = territory_stores[territory_stores['State'] == state]
     print(f"\n{state}: {len(stores)} stores, manager {stores['Territory Manager'].iloc[0]}")
     print(stores[['Store ID', 'Store Location']].to_string(index=False))
+
 Question 2
 monthly_revenue = sales.pivot_table(index='Month', columns='State', values='Sale Amount', aggfunc='sum')
 monthly_revenue
