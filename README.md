@@ -71,6 +71,7 @@ ax.grid(axis='y', alpha=0.3)
 ax.legend()
 plt.tight_layout()
 plt.show()
+
 Question 3
 store_rank = (sales.groupby(['State', 'Store ID', 'Store Location'])['Sale Amount']
               .agg(Revenue='sum', Transactions='count', Average_Sale='mean')
